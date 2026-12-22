@@ -1,1 +1,1 @@
-pub mod storage_test;
+pub mod script;
