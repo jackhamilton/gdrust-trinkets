@@ -1,8 +1,29 @@
-use crate::gdrust_trinkets::script::models::*;
+use crate::gdrust_trinkets::script::{models::*, speaker::Speaker};
+
+#[derive(PartialEq, Debug)]
+enum ValidSpeakers {
+    JOHN
+}
+
+impl Speaker for ValidSpeakers {
+    fn from_string(string: &str) -> Option<Self> {
+        if string.trim().to_lowercase() == "john" {
+            Some(ValidSpeakers::JOHN)
+        } else {
+            None
+        }
+    }
+
+    fn string_name(&self) -> &'static str {
+        if *self == ValidSpeakers::JOHN {
+            return "John"
+        } else { return "" }
+    }
+}
 
 #[test]
 fn test_read_script() {
-    let script = Script::decode_script(
+    let script: Script<ValidSpeakers> = Script::decode_script(
         "
     John: Hello, this is a test line.
     ",
@@ -10,7 +31,7 @@ fn test_read_script() {
     assert_eq!(
         *script.parts.first().unwrap(),
         ScriptPart::Line(Line {
-            speaker: "John".to_string(),
+            speaker: ValidSpeakers::JOHN,
             line: "Hello, this is a test line.".to_string()
         })
 

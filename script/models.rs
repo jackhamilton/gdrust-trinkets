@@ -1,18 +1,16 @@
-use std::sync::LazyLock;
-
-use regex::Regex;
+use crate::gdrust_trinkets::script::speaker::Speaker;
 use strum::EnumIter;
 
 // Not 100% sold on this architecture but let's try it
 
 #[derive(Debug, PartialEq)]
-pub enum ScriptPart {
-    Line(Line),
+pub enum ScriptPart<T: Speaker> {
+    Line(Line<T>),
 }
 
 #[derive(Debug, PartialEq)]
-pub struct Line {
-    pub speaker: String,
+pub struct Line<T: Speaker> {
+    pub speaker: T,
     pub line: String,
 }
 
@@ -21,6 +19,6 @@ pub enum ScriptPartSyntax {
     Line,
 }
 
-pub struct Script {
-    pub parts: Vec<ScriptPart>,
+pub struct Script<T: Speaker> {
+    pub parts: Vec<ScriptPart<T>>,
 }
